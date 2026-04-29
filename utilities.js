@@ -1,4 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
 /* eslint-disable sonarjs/pseudo-random */
 /**
  * Converts a value to its string representation.

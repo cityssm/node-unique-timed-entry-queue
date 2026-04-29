@@ -8,7 +8,8 @@
     "allowUnreachableCode": false,
     "allowSyntheticDefaultImports": true,
     "strictNullChecks": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": ["node"]
   },
   "compileOnSave": true,
   "buildOnSave": true

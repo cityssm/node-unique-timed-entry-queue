@@ -16,23 +16,29 @@
   },
   "license": "MIT",
   "author": "The Corporation of the City of Sault Ste. Marie",
+  "sideEffects": false,
   "type": "module",
   "exports": {
     ".": "./index.js",
     "./debug": "./debug.config.js"
   },
+  "files": [
+    "debug.*",
+    "index.*",
+    "utilities.*"
+  ],
   "scripts": {
     "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test",
     "test": "node --test"
   },
   "dependencies": {
     "debug": "^4.4.3",
-    "exit-hook": "^5.0.1"
+    "exit-hook": "^5.1.0"
   },
   "devDependencies": {
-    "@types/debug": "^4.1.12",
-    "@types/node": "^25.0.10",
-    "eslint-config-cityssm": "^36.1.0",
-    "prettier-config-cityssm": "^1.0.0"
+    "@types/debug": "^4.1.13",
+    "@types/node": "^25.6.0",
+    "eslint-config-cityssm": "^39.1.0",
+    "prettier-config-cityssm": "^2.1.2"
   }
 }
