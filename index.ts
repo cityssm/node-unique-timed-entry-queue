@@ -170,23 +170,25 @@ export default class UniqueTimedEntryQueue<T = number | string> {
       return
     }
 
-    const stringEntry = valueToString(entry)
+    if (!this.queue.includes(entry)) {
+      const stringEntry = valueToString(entry)
 
-    const timeout = setTimeout(() => {
-      this.pendingEntries.delete(stringEntry)
+      const timeout = setTimeout(() => {
+        this.pendingEntries.delete(stringEntry)
 
-      if (this.queue.includes(entry)) {
-        debug(`Entry already in queue, not enqueuing: ${stringEntry}`)
-        return
-      }
+        if (this.queue.includes(entry)) {
+          debug(`Entry already in queue, not enqueuing: ${stringEntry}`)
+          return
+        }
 
-      this.queue.push(entry)
-      this.triggerEvents('enqueue', entry)
+        this.queue.push(entry)
+        this.triggerEvents('enqueue', entry)
 
-      debug(`Enqueued entry: ${stringEntry}`)
-    }, delay)
+        debug(`Enqueued entry: ${stringEntry}`)
+      }, delay)
 
-    this.pendingEntries.set(stringEntry, { timeout, value: entry })
+      this.pendingEntries.set(stringEntry, { timeout, value: entry })
+    }
   }
 
   /**

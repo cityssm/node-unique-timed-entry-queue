@@ -119,18 +119,20 @@ export default class UniqueTimedEntryQueue {
             debug(`Enqueued entry immediately (zero delay): ${valueToString(entry)}`);
             return;
         }
-        const stringEntry = valueToString(entry);
-        const timeout = setTimeout(() => {
-            this.pendingEntries.delete(stringEntry);
-            if (this.queue.includes(entry)) {
-                debug(`Entry already in queue, not enqueuing: ${stringEntry}`);
-                return;
-            }
-            this.queue.push(entry);
-            this.triggerEvents('enqueue', entry);
-            debug(`Enqueued entry: ${stringEntry}`);
-        }, delay);
-        this.pendingEntries.set(stringEntry, { timeout, value: entry });
+        if (!this.queue.includes(entry)) {
+            const stringEntry = valueToString(entry);
+            const timeout = setTimeout(() => {
+                this.pendingEntries.delete(stringEntry);
+                if (this.queue.includes(entry)) {
+                    debug(`Entry already in queue, not enqueuing: ${stringEntry}`);
+                    return;
+                }
+                this.queue.push(entry);
+                this.triggerEvents('enqueue', entry);
+                debug(`Enqueued entry: ${stringEntry}`);
+            }, delay);
+            this.pendingEntries.set(stringEntry, { timeout, value: entry });
+        }
     }
     /**
      * Enqueues a list of entries after the specified delay.
